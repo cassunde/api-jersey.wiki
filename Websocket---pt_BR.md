@@ -37,7 +37,14 @@ Com essa abordagem podemos em cima de alguma ação do sistema enviar uma mensag
 o websocket liga um servidor a vários clientes conectados na mesma `url`. mas caso queiramos ter conversar diferentes com outros clientes?
 
 Na classe servidor esta anotada com 
-`@ServerEndpoint(value="/chat", configurator=ChatServerEndPointConfigurator.class)` agora vamos criar uma assim
-`@ServerEndpoint(value="/chat/{channel}", configurator=ChatServerEndPointConfigurator.class)`
+```
+@ServerEndpoint(value="/chat", configurator=ChatServerEndPointConfigurator.class)
+``` 
+
+agora vamos criar uma assim
+
+```
+@ServerEndpoint(value="/chat/{channel}", configurator=ChatServerEndPointConfigurator.class)
+```
 
 agora só implementar uma lógica que preencha essa variável e usar esse canal
