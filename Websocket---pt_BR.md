@@ -14,9 +14,9 @@ Neste projeto estou testando o uso do `websocket` em um ambiente `JAVAEE`, estou
 
 ---
 
-* Classe servidor Classe [Chat](https://github.com/cassunde/api-jersey/blob/master/src/main/java/br/com/cassunde/rest/websocket/Chat.java)
+* Classe servidor [Chat](https://github.com/cassunde/api-jersey/blob/master/src/main/java/br/com/cassunde/rest/websocket/Chat.java)
 
-Precisamos criar uma classe que vai gerenciar todas as comunicações entre servidor e cliente.
+Essa classe tem a responsabilidade de gerenciar todas as comunicações entre servidor e cliente.
 
 ---
 
@@ -26,8 +26,18 @@ Classe recebe a chamada do servidor `tomcat` e inicia o servidor
 
 ---
 
-Com essas duas classes acima temos um ambiente básico para troca de informação entre servidor e cliente.
+Com essas duas classes acima temos um ambiente básico para troca de informações entre servidor e cliente.
 
 **Servidor enviando mensagem para seus clientes**
 
-Caso seja necessário a envio de informação do servidor para todo os usuário no mesmo canal veja como e simples.
+Com essa abordagem podemos em cima de alguma ação do sistema enviar uma mensagem do servidor para todos os clientes, assim evitando a necessidade do uso do `setTimeout()` do javascript.
+
+**Canais**
+
+o websocket liga um servidor a vários clientes conectados na mesma `url`. mas caso queiramos ter conversar diferentes com outros clientes?
+
+Na classe servidor esta anotada com 
+`@ServerEndpoint(value="/chat", configurator=ChatServerEndPointConfigurator.class)` agora vamos criar uma assim
+`@ServerEndpoint(value="/chat/{channel}", configurator=ChatServerEndPointConfigurator.class)`
+
+agora só implementar uma lógica que preencha essa variável e usar esse canal
